@@ -21,6 +21,7 @@ android/env.local.sh
 *.xcarchive
 /node_modules/
 /dist/
+/dist-moved/
 .astro/
 /test-results/
 /playwright-report/

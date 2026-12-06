@@ -30,7 +30,12 @@ npx playwright install chromium webkit
 npm run test:ui
 ```
 
-Deploy `dist/` as a static site. Build command: `npm ci && npm run build`.
+Deploy `dist/` as a static site at https://gridzero.3box.win.
+Build command: `npm ci && npm run build`.
+
+`npm run build:moved` writes `dist-moved/`: the same app with a lobby note that
+GridZero has moved. It is served at the old domain, gridzero.win, which will not
+be renewed after September 3, 2027.
 
 ## Project
 
@@ -44,4 +49,4 @@ The 8,000-puzzle collection lives in `src/data/` and is imported at build
 time. Code and original artwork are MIT licensed; puzzle data is public domain.
 
 The retired iOS and Android implementations are preserved on the
-[`walled-garden`](https://github.com/traviseden/gridzero/tree/walled-garden) branch.
+[`walled-garden`](https://github.com/threeboxlabs/gridzero/tree/walled-garden) branch.

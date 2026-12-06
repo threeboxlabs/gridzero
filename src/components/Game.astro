@@ -74,6 +74,7 @@ const lobby = Astro.url.pathname === '/';
           <a href="/about/">About</a>
         </nav>
       </header>
+      {__GRIDZERO_MOVED__ && <p class="moved-note">GridZero has moved to <a href="https://gridzero.3box.win/">gridzero.3box.win</a></p>}
       <form id="new-form">
         <fieldset aria-label="Puzzle">
           <label>Difficulty<select name="difficulty">{levels.map(l => <option value={l}>{l[0].toUpperCase() + l.slice(1)}</option>)}</select></label>
@@ -126,7 +127,7 @@ const lobby = Astro.url.pathname === '/';
            <label class="toggle">Gentle haptics<input name="haptics" type="checkbox" checked /></label>
            <label class="toggle">Sound effects<input name="sound" type="checkbox" checked /></label>
         </fieldset>
-        <nav class="dialog-links"><a href="/support/">Help</a><a href="/privacy/">Privacy</a><a href="/credits/">Credits &amp; licenses</a><a href="https://github.com/traviseden/gridzero">Source</a></nav>
+        <nav class="dialog-links"><a href="/support/">Help</a><a href="/privacy/">Privacy</a><a href="/credits/">Credits &amp; licenses</a><a href="https://github.com/threeboxlabs/gridzero">Source</a></nav>
       </form>
     </dialog>
     <dialog id="notice-dialog" aria-label="Game actions">
