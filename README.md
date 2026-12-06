@@ -30,10 +30,15 @@ npx playwright install chromium webkit
 npm run test:ui
 ```
 
-Deploy `dist/` as a static site at https://gridzero.3box.win.
-Build command: `npm ci && npm run build`.
+Deploy with the `cf` CLI (never Wrangler) as an assets-only Worker, configured in
+`cloudflare.config.ts`:
 
-`npm run build:moved` writes `dist-moved/`: the same app with a lobby note that
+```sh
+npm run build && npx cf deploy ./dist                          # gridzero.3box.win
+npm run build:moved && npx cf deploy --mode moved ./dist-moved  # gridzero.win
+```
+
+`dist-moved/` is the same app with a lobby note that
 GridZero has moved. It is served at the old domain, gridzero.win, which will not
 be renewed after September 3, 2027.
 

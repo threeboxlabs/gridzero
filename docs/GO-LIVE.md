@@ -94,3 +94,15 @@ Native releases are retired; their previous gates remain on `walled-garden`.
   that with nine fives on the board the 5 button is disabled and the 5 key adds
   no strike. Local checks: 14 core tests and 54 browser tests passed, four
   WebKit skips; build and link checks passed.
+
+## December 6, 2026 — move to gridzero.3box.win
+
+- Repository transferred to `threeboxlabs/gridzero`. Hosting moved from Pages to
+  assets-only Workers deployed with `cf deploy` (no Wrangler): Worker `gridzero`
+  serves https://gridzero.3box.win/; Worker `gridzero-moved` serves the lobby
+  "moved" build at https://gridzero.win/ until the domain lapses September 3, 2027.
+- gridzero.win was removed from the `gridzero` Pages project and its CNAME to
+  `gridzero.pages.dev` deleted so the Worker custom domain could claim it.
+- Every served file checked matches the local builds byte-for-byte; `_headers`
+  CSP and the 404 page apply. Live Chromium smoke: lobby → Play loads a board on
+  gridzero.3box.win; gridzero.win shows the moved note with no JS errors.
