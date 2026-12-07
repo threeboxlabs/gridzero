@@ -499,8 +499,10 @@ test('portrait grids grow with the tablet; wide windows keep visible side contro
       }
     } else {
       if (width <= 600) {
-        expect(boxes[0].x).toBe(0);
-        expect(boxes[0].width, `full-width board at ${width}×${height}`).toBe(pageWidth);
+        // Full width unless the height is what limits the board.
+        expect(boxes[0].x).toBeCloseTo(pageWidth - boxes[0].right, 0);
+        if (boxes[0].width < pageWidth) expect(boxes[3].bottom, `height-limited board at ${width}×${height}`).toBeGreaterThan(height - 40);
+        expect(boxes[3].bottom, `controls visible at ${width}×${height}`).toBeLessThanOrEqual(height + 1);
       } else {
         expect(boxes[0].width).toBeGreaterThanOrEqual(Math.min(width * .9, height - 310));
         expect(boxes[0].x).toBeCloseTo(pageWidth - boxes[0].right, 0);
@@ -531,9 +533,12 @@ test('portrait grids grow with the tablet; wide windows keep visible side contro
   await page.locator('#main').evaluate(element => element.removeAttribute('style'));
   await page.setViewportSize({ width: 280, height: 480 });
   await page.locator('#status').evaluate(element => { element.textContent = 'Incorrect number'; });
-  expect((await page.locator('#board').boundingBox())!.width).toBe(await page.evaluate(() => document.documentElement.clientWidth));
+  const tools = (await page.locator('.tools').boundingBox())!;
+  expect(tools.y + tools.height).toBeLessThanOrEqual(480);
 });
 test('entering the lobby or game resets scroll while normal scrolling remains available', async ({ page }) => {
+  // Screens fit without scrolling, so make room to scroll for this test.
+  await page.addInitScript(() => addEventListener('DOMContentLoaded', () => { const spacer = document.createElement('div'); spacer.style.height = '2000px'; document.body.append(spacer); }));
   await page.setViewportSize({ width: 600, height: 700 });
   await load(page);
   await page.evaluate(() => scrollTo(0, 200));

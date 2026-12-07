@@ -8,3 +8,11 @@ that specific change; ask about additional design choices.
 Follow `docs/SPEC.md` for the web app. Prefer concise control labels
 and whitespace. Keep explanations behind requested info controls or Help/Credits;
 do not add promotional copy, reassurance, or redundant status text to app screens.
+
+## Mobile fit
+
+Every screen must fit a phone without scrolling sideways, ever, and app screens
+must fit without vertical scrolling too. The deploy script runs the fit test
+(`tests/browser/fit.spec.ts`) on phone, landscape and tablet viewports and stops if anything
+overflows. Never deploy around it; fix the layout instead. Keep the
+`overflow-x: clip` / `touch-action: manipulation` guard on `html`.

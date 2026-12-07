@@ -9,7 +9,10 @@
     "build:moved": "astro check && GRIDZERO_MOVED=1 astro build",
     "preview": "astro preview --host 0.0.0.0",
     "test": "tsx --test tests/core.test.ts",
-    "test:ui": "playwright test"
+    "test:ui": "playwright test",
+    "test:fit": "playwright test fit --project=iphone-webkit",
+    "deploy": "npm run build && npm run test:fit && cf deploy ./dist",
+    "deploy:moved": "npm run build:moved && GRIDZERO_DIST=dist-moved npm run test:fit && cf deploy --mode moved ./dist-moved"
   },
   "dependencies": {
     "astro": "^7.3.8"

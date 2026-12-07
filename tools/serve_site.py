@@ -6,7 +6,8 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
 
-ROOT = Path(__file__).resolve().parents[1] / "dist"
+import os
+ROOT = Path(__file__).resolve().parents[1] / os.environ.get("GRIDZERO_DIST", "dist")
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--port", type=int, default=4322)
 parser.add_argument("--host", default="127.0.0.1")

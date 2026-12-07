@@ -34,9 +34,13 @@ Deploy with the `cf` CLI (never Wrangler) as an assets-only Worker, configured i
 `cloudflare.config.ts`:
 
 ```sh
-npm run build && npx cf deploy ./dist                          # gridzero.3box.win
-npm run build:moved && npx cf deploy --mode moved ./dist-moved  # gridzero.win
+npm run deploy        # gridzero.3box.win
+npm run deploy:moved  # gridzero.win
 ```
+
+Both build, then run `npm run test:fit` and stop before deploying if any screen
+is wider or taller than a phone, tablet or landscape viewport
+(`tests/browser/fit.spec.ts`).
 
 `dist-moved/` is the same app with a lobby note that
 GridZero has moved. It is served at the old domain, gridzero.win, which will not

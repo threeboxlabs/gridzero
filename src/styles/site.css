@@ -1,6 +1,7 @@
 :root { color-scheme:light dark; --paper:#faf9f5; --ink:#252c30; --muted:#687476; --accent:#315e91; --line:#dedfd8; font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif; background:var(--paper); color:var(--ink); }
 * { box-sizing:border-box; }
 body { margin:0; }
+html { -webkit-text-size-adjust:100%; text-size-adjust:100%; } html,body { overflow-x:clip; }
 a { color:var(--accent); text-underline-offset:4px; }
 a:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
 .shell { max-width:708px; min-height:100svh; padding:0 24px; margin:auto; display:flex; flex-direction:column; }
